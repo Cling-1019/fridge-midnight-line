@@ -1,21 +1,22 @@
-"""One line about opening the fridge at midnight."""
+"""Midnight fridge confession, one sentence only."""
 
 import os
 
-LINE = (
-    "I opened the fridge at midnight for water and somehow left "
-    "with cheese, pickles, and a five-year plan I will deny "
-    "by morning."
+# The joke: a glass of water escalates into a full life overhaul.
+CONFESSION = (
+    "Opened the fridge at midnight for water; closed it holding "
+    "cheese, pickles, and a five-year plan I'll deny by sunrise."
 )
 
 
-def main() -> None:
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+def emit() -> str:
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(CONFESSION + "\n")
+    return CONFESSION
 
 
 if __name__ == "__main__":
-    main()
+    print(emit())
